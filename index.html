@@ -2,303 +2,983 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>pn — Personal Homepage</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Welcome to the Valley</title>
+  
+  <!-- Pixel Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
   <style>
+    /* Custom Pixel Wooden Cursor */
     :root {
-      --bg: #0d1117;
-      --card-bg: #161b22;
-      --card-hover: #1c2128;
-      --border: #30363d;
-      --border-hover: #58a6ff;
-      --text: #e6edf3;
-      --text-muted: #8b949e;
-      --accent: #58a6ff;
-      --accent-glow: rgba(88, 166, 255, 0.15);
-      --badge-bg: #21262d;
-      --success: #3fb950;
+      --cursor-wood: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' shape-rendering='crispEdges'><rect x='0' y='0' width='3' height='3' fill='%232b1406'/><rect x='3' y='3' width='3' height='3' fill='%232b1406'/><rect x='6' y='6' width='3' height='3' fill='%232b1406'/><rect x='9' y='9' width='3' height='3' fill='%232b1406'/><rect x='12' y='12' width='3' height='3' fill='%232b1406'/><rect x='0' y='3' width='3' height='15' fill='%232b1406'/><rect x='3' y='18' width='6' height='3' fill='%232b1406'/><rect x='9' y='15' width='3' height='3' fill='%232b1406'/><rect x='12' y='15' width='3' height='6' fill='%232b1406'/><rect x='15' y='18' width='3' height='6' fill='%232b1406'/><rect x='18' y='21' width='3' height='3' fill='%232b1406'/><rect x='15' y='12' width='3' height='3' fill='%232b1406'/><rect x='18' y='15' width='3' height='6' fill='%232b1406'/><rect x='3' y='6' width='3' height='12' fill='%23b77238'/><rect x='6' y='9' width='3' height='6' fill='%23915024'/><rect x='9' y='12' width='3' height='3' fill='%236f3915'/><rect x='3' y='6' width='3' height='3' fill='%23e49e5d'/><rect x='6' y='9' width='3' height='3' fill='%23b77238'/><rect x='15' y='15' width='3' height='3' fill='%23e49e5d'/><rect x='12' y='18' width='3' height='3' fill='%23915024'/></svg>") 0 0, auto;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: var(--cursor-wood);
     }
 
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 2.5rem 1.25rem;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .container {
-      max-width: 620px;
-      margin: 0 auto;
+    html, body {
       width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Press Start 2P', monospace;
+      background: #73b9e6;
     }
 
-    /* Header & Intro */
-    header {
-      margin-bottom: 2.5rem;
-    }
-
-    .status-pill {
-      display: inline-flex;
+    /* Scene Container */
+    .scene {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.3rem 0.75rem;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      background-color: var(--badge-bg);
-      border: 1px solid var(--border);
-      border-radius: 9999px;
-      margin-bottom: 1.25rem;
-      letter-spacing: 0.02em;
+      justify-content: center;
+      background: linear-gradient(180deg, #5ba4dc 0%, #8ec5eb 50%, #f7dc94 85%, #e0a359 100%);
     }
 
-    .status-dot {
+    /* Particle Canvas for Star Trail */
+    #star-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+      image-rendering: pixelated;
+    }
+
+    /* Pixel Sun */
+    .pixel-sun {
+      position: absolute;
+      top: 36px;
+      right: 12%;
+      width: 52px;
+      height: 52px;
+      background: #fff899;
+      box-shadow: 
+        0 0 0 4px #ffd034,
+        0 0 0 8px #ff9e22,
+        0 0 24px 8px rgba(255, 220, 60, 0.4);
+      image-rendering: pixelated;
+      animation: sunGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes sunGlow {
+      0% { transform: scale(1); filter: brightness(1); }
+      100% { transform: scale(1.04); filter: brightness(1.15); }
+    }
+
+    /* Pixel Clouds */
+    .cloud {
+      position: absolute;
+      background: #ffffff;
+      image-rendering: pixelated;
+      opacity: 0.9;
+      box-shadow: 0 4px 0 #d8e5f2;
+    }
+
+    .cloud-1 {
+      top: 14%;
+      left: -180px;
+      width: 120px;
+      height: 28px;
+      box-shadow: 
+        16px -12px 0 0 #ffffff,
+        48px -20px 0 0 #ffffff,
+        80px -10px 0 0 #ffffff,
+        0 4px 0 #cfdeeb;
+      animation: floatCloud1 42s linear infinite;
+    }
+
+    .cloud-2 {
+      top: 28%;
+      left: -150px;
+      width: 90px;
+      height: 22px;
+      box-shadow: 
+        14px -10px 0 0 #ffffff,
+        40px -16px 0 0 #ffffff,
+        0 4px 0 #cfdeeb;
+      animation: floatCloud2 58s linear infinite 12s;
+    }
+
+    .cloud-3 {
+      top: 8%;
+      left: -200px;
+      width: 140px;
+      height: 32px;
+      box-shadow: 
+        20px -14px 0 0 #ffffff,
+        60px -22px 0 0 #ffffff,
+        96px -12px 0 0 #ffffff,
+        0 4px 0 #cfdeeb;
+      animation: floatCloud3 68s linear infinite 5s;
+    }
+
+    @keyframes floatCloud1 {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(100vw + 240px)); }
+    }
+    @keyframes floatCloud2 {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(100vw + 240px)); }
+    }
+    @keyframes floatCloud3 {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(100vw + 260px)); }
+    }
+
+    /* Rolling Hills Background */
+    .hills-far {
+      position: absolute;
+      bottom: 80px;
+      width: 120%;
+      height: 220px;
+      background: #73a85b;
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      left: -10%;
+      box-shadow: inset 0 8px 0 #89bd6f;
+    }
+
+    .hills-mid {
+      position: absolute;
+      bottom: 50px;
+      width: 130%;
+      height: 180px;
+      background: #5b9542;
+      border-radius: 50% 50% 0 0 / 80% 80% 0 0;
+      right: -15%;
+      box-shadow: inset 0 8px 0 #6eab53;
+    }
+
+    /* Foreground Grass & Soil */
+    .ground-foreground {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 110px;
+      background: #467f31;
+      border-top: 6px solid #64a647;
+      box-shadow: 
+        inset 0 10px 0 #57983c,
+        0 -4px 0 #284c1a;
+      z-index: 10;
+    }
+
+    .soil-layer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 38px;
+      background: #53331a;
+      border-top: 5px solid #3c2412;
+      background-image: 
+        radial-gradient(#6c4524 15%, transparent 16%),
+        radial-gradient(#3c2412 15%, transparent 16%);
+      background-size: 16px 16px;
+      background-position: 0 0, 8px 8px;
+    }
+
+    /* Pixel Grass Blades & Flowers */
+    .decorations {
+      position: absolute;
+      bottom: 108px;
+      width: 100%;
+      height: 24px;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .tuft {
+      position: absolute;
+      width: 6px;
+      height: 12px;
+      background: #6bb24c;
+      box-shadow: 
+        -4px 4px 0 0 #57983c,
+        4px 2px 0 0 #6bb24c;
+    }
+    .tuft-1 { left: 8%; bottom: 0; }
+    .tuft-2 { left: 24%; bottom: 2px; }
+    .tuft-3 { left: 45%; bottom: -1px; }
+    .tuft-4 { right: 28%; bottom: 0; }
+    .tuft-5 { right: 10%; bottom: 2px; }
+
+    .flower {
+      position: absolute;
       width: 8px;
       height: 8px;
-      background-color: var(--success);
-      border-radius: 50%;
-      box-shadow: 0 0 8px rgba(63, 185, 80, 0.6);
+      border-radius: 0;
+      image-rendering: pixelated;
+    }
+    .flower-yellow {
+      background: #ffe347;
+      box-shadow: 
+        -3px 0 0 #ffd119,
+        3px 0 0 #ffd119,
+        0 -3px 0 #ffd119,
+        0 3px 0 #ffd119;
+    }
+    .flower-red {
+      background: #f44336;
+      box-shadow: 
+        -3px 0 0 #d32f2f,
+        3px 0 0 #d32f2f,
+        0 -3px 0 #d32f2f,
+        0 3px 0 #d32f2f;
+    }
+    .flower-stem {
+      position: absolute;
+      width: 3px;
+      height: 10px;
+      background: #3f7b2c;
+      top: 8px;
+      left: 3px;
     }
 
-    h1 {
-      font-size: clamp(2.2rem, 5vw, 2.75rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text);
-      margin-bottom: 0.35rem;
-    }
+    .f1 { left: 14%; bottom: 6px; }
+    .f2 { left: 32%; bottom: 4px; }
+    .f3 { right: 38%; bottom: 8px; }
+    .f4 { right: 15%; bottom: 5px; }
 
-    .subtitle {
-      font-size: 1.05rem;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 1.25rem;
-    }
-
-    .bio {
-      color: var(--text-muted);
-      font-size: 1rem;
-      line-height: 1.7;
-    }
-
-    /* Section Styling */
-    section {
-      margin-bottom: 2.5rem;
-    }
-
-    .section-title {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-      font-weight: 600;
-    }
-
-    /* Learning List */
-    .learning-grid {
+    /* Wooden Posts */
+    .sign-assembly {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .learning-item {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.15rem;
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: flex-start;
-      gap: 0.85rem;
-    }
-
-    .learning-item:hover {
-      background: var(--card-hover);
-      border-color: rgba(88, 166, 255, 0.4);
-      transform: translateY(-1px);
-    }
-
-    .learning-index {
-      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.85rem;
-      color: var(--accent);
-      font-weight: 600;
-      background: var(--badge-bg);
-      padding: 0.2rem 0.5rem;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      line-height: 1;
-      margin-top: 0.15rem;
-      flex-shrink: 0;
-    }
-
-    .learning-content h3 {
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 0.2rem;
-    }
-
-    .learning-content p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    /* Links & Buttons */
-    .links-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .link-btn {
-      display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
-      background: var(--card-bg);
-      color: var(--text);
-      text-decoration: none;
-      padding: 0.7rem 1.15rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: all 0.2s ease;
+      margin-bottom: 0;
+      animation: gentleBreeze 4s ease-in-out infinite;
+      transform-origin: top center;
     }
 
-    .link-btn:hover {
-      background: var(--card-hover);
-      border-color: var(--accent);
-      color: var(--accent);
-      box-shadow: 0 4px 12px var(--accent-glow);
-      transform: translateY(-1px);
+    @keyframes gentleBreeze {
+      0%, 100% { transform: translateX(-50%) translateY(0) rotate(0deg); }
+      50% { transform: translateX(-50%) translateY(-3px) rotate(0.4deg); }
     }
 
-    .link-btn svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-      flex-shrink: 0;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding-top: 1.5rem;
-      color: var(--text-muted);
-      font-size: 0.82rem;
+    .chains-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+      width: 68%;
+      max-width: 340px;
+      height: 40px;
+      margin-bottom: -6px;
     }
 
-    @media (max-width: 480px) {
-      body {
-        padding: 2rem 1rem;
-      }
+    .chain {
+      width: 10px;
+      height: 100%;
+      background: repeating-linear-gradient(
+        180deg,
+        #495057 0px,
+        #495057 6px,
+        #212529 6px,
+        #212529 10px,
+        #6c757d 10px,
+        #6c757d 12px
+      );
+      box-shadow: 0 0 0 2px #1a1e21;
+    }
 
-      .links-group {
-        flex-direction: column;
-      }
+    /* Wooden Signboard Structure */
+    .wood-sign {
+      position: relative;
+      width: 90vw;
+      max-width: 520px;
+      background: #a45a2a;
+      border: 8px solid #4a240c;
+      padding: 16px 20px;
+      box-shadow: 
+        0 12px 0 #281204,
+        0 20px 24px rgba(28, 12, 4, 0.45),
+        inset 0 4px 0 #d9884a,
+        inset 0 -4px 0 #6e3515,
+        inset 4px 0 0 #d9884a,
+        inset -4px 0 0 #6e3515;
+      /* Wood plank texture simulation */
+      background-image: 
+        linear-gradient(180deg, 
+          transparent 0%, 
+          transparent 31%, 
+          #4a240c 31%, 
+          #4a240c 35%, 
+          #6e3515 35%, 
+          transparent 38%, 
+          transparent 64%, 
+          #4a240c 64%, 
+          #4a240c 68%, 
+          #6e3515 68%, 
+          transparent 71%
+        );
+      image-rendering: pixelated;
+    }
 
-      .link-btn {
-        width: 100%;
-        justify-content: center;
-      }
+    /* Corner Iron Brackets */
+    .bracket {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: #5a6268;
+      border: 2px solid #212529;
+      box-shadow: inset 1px 1px 0 #8f9ba6;
+    }
+    .bracket::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 4px;
+      height: 4px;
+      background: #ffd152;
+      border: 1px solid #73500a;
+    }
+    .bracket-tl { top: -4px; left: -4px; }
+    .bracket-tr { top: -4px; right: -4px; }
+    .bracket-bl { bottom: -4px; left: -4px; }
+    .bracket-br { bottom: -4px; right: -4px; }
 
-      footer {
-        flex-direction: column;
-        align-items: flex-start;
+    /* Inner Parchment / Carved Wood Plaque */
+    .parchment-inner {
+      background: #f7e1b5;
+      border: 6px solid #6b3714;
+      padding: 32px 16px;
+      text-align: center;
+      box-shadow: 
+        inset 0 4px 0 #fff2d4,
+        inset 0 -4px 0 #d1b480,
+        inset 4px 0 0 #fff2d4,
+        inset -4px 0 0 #d1b480,
+        0 4px 0 rgba(74, 36, 12, 0.4);
+      position: relative;
+    }
+
+    /* Welcome Text */
+    .sign-text {
+      font-size: clamp(1.8rem, 6vw, 3rem);
+      color: #72320b;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1.2;
+      text-shadow: 
+        3px 3px 0 #e49e5d,
+        -2px -2px 0 #fffaed,
+        4px 4px 0 #461c04;
+      display: inline-block;
+      position: relative;
+    }
+
+    /* Leaf / Sprout Accents */
+    .sprout {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: #68ad38;
+      box-shadow: 
+        -4px 0 0 #4d8625,
+        0 -4px 0 #8cd84d;
+    }
+    .sprout-left {
+      top: -12px;
+      left: 6px;
+      transform: rotate(-15deg);
+    }
+    .sprout-right {
+      top: -12px;
+      right: 6px;
+      transform: rotate(15deg) scaleX(-1);
+    }
+
+    /* Wooden Posts Ground Anchors */
+    .post-legs {
+      display: none;
+    }
+
+    .wooden-post {
+      width: 28px;
+      height: 100%;
+      background: #7a3e1a;
+      border: 5px solid #3d1b08;
+      box-shadow: 
+        inset 3px 0 0 #aa6333,
+        inset -3px 0 0 #52250c,
+        4px 0 8px rgba(0,0,0,0.25);
+      background-image: repeating-linear-gradient(
+        180deg,
+        transparent 0,
+        transparent 28px,
+        #3d1b08 28px,
+        #3d1b08 32px
+      );
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 600px) {
+      .parchment-inner {
+        padding: 24px 10px;
+      }
+      .sign-text {
+        font-size: clamp(1.4rem, 7.5vw, 2.2rem);
+        letter-spacing: 1px;
+      }
+      .wood-sign {
+        border-width: 6px;
+        padding: 10px 12px;
+      }
+      .chains-row {
+        height: 28px;
+      }
+      .post-legs {
+        width: 80%;
+      }
+      .wooden-post {
+        width: 22px;
+      }
+    }
+
+    /* Interactive Farmer Character */
+    .farmer-wrapper {
+      position: absolute;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: var(--cursor-wood);
+      touch-action: manipulation;
+    }
+
+    .farmer-sprite {
+      animation: farmerBob 2.4s ease-in-out infinite;
+      transform-origin: bottom center;
+      transition: transform 0.15s ease;
+      image-rendering: pixelated;
+    }
+
+    .farmer-wrapper:hover .farmer-sprite {
+      transform: scale(1.06);
+    }
+
+    @keyframes farmerBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .farmer-shadow {
+      width: 48px;
+      height: 8px;
+      background: rgba(26, 48, 16, 0.45);
+      border-radius: 50%;
+      margin-top: -4px;
+    }
+
+    .farmer-prompt {
+      background: #fdf2d0;
+      border: 3px solid #5a2e12;
+      color: #5a2e12;
+      font-size: 0.6rem;
+      padding: 4px 8px;
+      box-shadow: 0 3px 0 rgba(40, 18, 4, 0.4);
+      margin-bottom: 6px;
+      animation: promptFloat 1.8s ease-in-out infinite;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    @keyframes promptFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* Game-Style Dialogue Box */
+    .dialogue-box {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 580px;
+      z-index: 120;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: var(--cursor-wood);
+    }
+
+    .dialogue-wood-frame {
+      background: #965026;
+      border: 6px solid #4a240c;
+      padding: 8px;
+      box-shadow: 
+        0 8px 0 #281204,
+        0 16px 20px rgba(0, 0, 0, 0.4),
+        inset 0 3px 0 #d9884a,
+        inset 0 -3px 0 #6e3515;
+      image-rendering: pixelated;
+    }
+
+    .dialogue-parchment {
+      background: #fcf1d4;
+      border: 4px solid #6c3714;
+      padding: 14px 18px 16px 18px;
+      box-shadow: 
+        inset 0 2px 0 #fff8e8,
+        inset 0 -2px 0 #dfc599;
+      position: relative;
+      min-height: 84px;
+    }
+
+    .dialogue-nametag {
+      display: inline-block;
+      background: #deb275;
+      border: 2px solid #5d2e0e;
+      color: #4a2108;
+      font-size: 0.65rem;
+      padding: 3px 8px;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .dialogue-body {
+      position: relative;
+    }
+
+    .dialogue-text {
+      font-size: clamp(0.72rem, 2.5vw, 0.88rem);
+      color: #431f0a;
+      line-height: 1.7;
+      letter-spacing: 0.5px;
+      margin: 0;
+      min-height: 2.8em;
+      word-break: break-word;
+    }
+
+    .dialogue-arrow {
+      position: absolute;
+      right: 0;
+      bottom: -6px;
+      color: #72320b;
+      font-size: 0.85rem;
+      animation: arrowBlink 0.75s steps(2, start) infinite;
+      display: none;
+    }
+
+    @keyframes arrowBlink {
+      0%, 100% { opacity: 1; transform: translateY(0); }
+      50% { opacity: 0; transform: translateY(3px); }
+    }
+
+    @media (max-width: 600px) {
+      .dialogue-box {
+        bottom: 14px;
+        width: calc(100% - 20px);
+      }
+      .dialogue-parchment {
+        padding: 10px 12px 14px 12px;
+        min-height: 76px;
+      }
+      .farmer-wrapper {
+        bottom: 76px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="status-pill">
-        <span class="status-dot"></span>
-        <span>Student & Open Source Enthusiast</span>
-      </div>
-      <h1>pn</h1>
-      <div class="subtitle">Exploring code, systems, and developer tools</div>
-      <p class="bio">
-        Hi there! I'm a student passionate about software development and the GitHub ecosystem. 
-        I enjoy exploring how code collaboration works at scale, learning modern technologies, 
-        and building projects openly.
-      </p>
-    </header>
+  <div class="scene">
+    <!-- Star Canvas Trail -->
+    <canvas id="star-canvas"></canvas>
 
-    <section>
-      <h2 class="section-title">What I'm Currently Learning</h2>
-      <div class="learning-grid">
-        <div class="learning-item">
-          <span class="learning-index">01</span>
-          <div class="learning-content">
-            <h3>Git & GitHub Workflows</h3>
-            <p>Mastering branching strategies, CI/CD with GitHub Actions, and best practices for collaborative repositories.</p>
+    <!-- Sky Elements -->
+    <div class="pixel-sun"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+
+    <!-- Distant Hills -->
+    <div class="hills-far"></div>
+    <div class="hills-mid"></div>
+
+    <!-- Sign Posts (Anchored into ground) -->
+    <div class="post-legs">
+      <div class="wooden-post"></div>
+      <div class="wooden-post"></div>
+    </div>
+
+    <!-- Main Wooden Sign Assembly -->
+    <div class="sign-assembly">
+      <!-- Hanging Chains -->
+      <div class="chains-row">
+        <div class="chain"></div>
+        <div class="chain"></div>
+      </div>
+
+      <!-- Signboard -->
+      <div class="wood-sign">
+        <!-- Metal Brackets -->
+        <div class="bracket bracket-tl"></div>
+        <div class="bracket bracket-tr"></div>
+        <div class="bracket bracket-bl"></div>
+        <div class="bracket bracket-br"></div>
+
+        <!-- Inner Parchment with Carved Welcome -->
+        <div class="parchment-inner">
+          <div class="sprout sprout-left"></div>
+          <div class="sprout sprout-right"></div>
+          <h1 class="sign-text">Welcome</h1>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Original Pixel Farmer Character -->
+    <div id="farmer-character" class="farmer-wrapper" title="Click me!">
+      <div id="farmer-prompt" class="farmer-prompt">Hi! Click me</div>
+      <div class="farmer-sprite">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 32" width="72" height="96" shape-rendering="crispEdges">
+          <!-- Straw Hat Crown -->
+          <rect x="7" y="2" width="10" height="2" fill="#2b1406"/>
+          <rect x="6" y="4" width="12" height="3" fill="#2b1406"/>
+          <rect x="8" y="3" width="8" height="1" fill="#f6dc78"/>
+          <rect x="7" y="4" width="10" height="3" fill="#e8c253"/>
+          <rect x="13" y="4" width="4" height="3" fill="#cfa435"/>
+          
+          <!-- Hat Ribbon Band -->
+          <rect x="6" y="7" width="12" height="2" fill="#932b17"/>
+          <rect x="7" y="7" width="7" height="1" fill="#c74229"/>
+
+          <!-- Straw Hat Brim -->
+          <rect x="2" y="9" width="20" height="3" fill="#2b1406"/>
+          <rect x="3" y="9" width="18" height="2" fill="#f6dc78"/>
+          <rect x="4" y="10" width="16" height="1" fill="#d8ae40"/>
+          <rect x="12" y="10" width="8" height="1" fill="#ba8c27"/>
+
+          <!-- Hair & Ears -->
+          <rect x="5" y="11" width="3" height="3" fill="#5a3114"/>
+          <rect x="16" y="11" width="3" height="3" fill="#5a3114"/>
+          <rect x="4" y="12" width="2" height="2" fill="#e8b07d"/>
+          <rect x="18" y="12" width="2" height="2" fill="#e8b07d"/>
+
+          <!-- Face -->
+          <rect x="6" y="11" width="12" height="6" fill="#ffd9ab"/>
+          <!-- Rosy cheeks -->
+          <rect x="6" y="14" width="2" height="2" fill="#ff8c80"/>
+          <rect x="16" y="14" width="2" height="2" fill="#ff8c80"/>
+          <!-- Eyes -->
+          <rect x="8" y="13" width="2" height="2" fill="#2b1406"/>
+          <rect x="8" y="13" width="1" height="1" fill="#ffffff"/>
+          <rect x="14" y="13" width="2" height="2" fill="#2b1406"/>
+          <rect x="14" y="13" width="1" height="1" fill="#ffffff"/>
+          <!-- Smile -->
+          <rect x="10" y="15" width="4" height="1" fill="#8c3319"/>
+          <rect x="11" y="16" width="2" height="1" fill="#8c3319"/>
+
+          <!-- Flannel Shirt Sleeves & Collar -->
+          <rect x="4" y="17" width="16" height="2" fill="#2b1406"/>
+          <rect x="5" y="17" width="14" height="2" fill="#d94534"/>
+          <rect x="9" y="17" width="6" height="2" fill="#ffd9ab"/>
+          <!-- Arm Left & Right -->
+          <rect x="3" y="19" width="3" height="4" fill="#c73828"/>
+          <rect x="18" y="19" width="3" height="4" fill="#a8281a"/>
+          <!-- Hands -->
+          <rect x="3" y="23" width="3" height="2" fill="#ffd9ab"/>
+          <rect x="18" y="23" width="3" height="2" fill="#e0aa75"/>
+
+          <!-- Overalls Body -->
+          <rect x="6" y="18" width="12" height="7" fill="#2b1406"/>
+          <rect x="7" y="18" width="2" height="4" fill="#3f72b2"/> <!-- Left strap -->
+          <rect x="15" y="18" width="2" height="4" fill="#29538a"/> <!-- Right strap -->
+          <!-- Brass buttons -->
+          <rect x="7" y="21" width="2" height="1" fill="#fcd744"/>
+          <rect x="15" y="21" width="2" height="1" fill="#fcd744"/>
+          <!-- Bib -->
+          <rect x="9" y="20" width="6" height="4" fill="#3f72b2"/>
+          <rect x="10" y="21" width="4" height="2" fill="#315c94"/> <!-- Pocket -->
+          <!-- Pants waist & hips -->
+          <rect x="6" y="23" width="12" height="3" fill="#34629c"/>
+
+          <!-- Legs -->
+          <rect x="6" y="26" width="5" height="3" fill="#34629c"/>
+          <rect x="13" y="26" width="5" height="3" fill="#254a79"/>
+          <rect x="11" y="26" width="2" height="3" fill="#1b2e47"/>
+
+          <!-- Work Boots -->
+          <rect x="5" y="29" width="6" height="3" fill="#2b1406"/>
+          <rect x="6" y="29" width="5" height="2" fill="#663717"/>
+          <rect x="13" y="29" width="6" height="3" fill="#2b1406"/>
+          <rect x="13" y="29" width="5" height="2" fill="#4a250d"/>
+        </svg>
+      </div>
+      <div class="farmer-shadow"></div>
+    </div>
+
+    <!-- Game-Style Dialogue Box -->
+    <div id="dialogue-box" class="dialogue-box" style="display: none;">
+      <div class="dialogue-wood-frame">
+        <div class="dialogue-parchment">
+          <div class="dialogue-header">
+            <span class="dialogue-nametag">Farmer</span>
+          </div>
+          <div class="dialogue-body">
+            <p id="dialogue-text" class="dialogue-text"></p>
+            <span id="dialogue-arrow" class="dialogue-arrow">▼</span>
           </div>
         </div>
-
-        <div class="learning-item">
-          <span class="learning-index">02</span>
-          <div class="learning-content">
-            <h3>Web Development</h3>
-            <p>Building clean, responsive, and accessible web experiences using modern web standards.</p>
-          </div>
-        </div>
-
-        <div class="learning-item">
-          <span class="learning-index">03</span>
-          <div class="learning-content">
-            <h3>Open Source Contribution</h3>
-            <p>Understanding open-source project structures, issue tracking, and contributing quality pull requests.</p>
-          </div>
-        </div>
       </div>
-    </section>
+    </div>
 
-    <section>
-      <h2 class="section-title">Connect</h2>
-      <div class="links-group">
-        <!-- GitHub Link -->
-        <a href="https://github.com/haachigit" target="_blank" rel="noopener noreferrer" class="link-btn" aria-label="GitHub Profile">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-          </svg>
-          <span>GitHub</span>
-        </a>
+    <!-- Foreground Grass, Flowers, and Soil -->
+    <div class="decorations">
+      <div class="tuft tuft-1"></div>
+      <div class="tuft tuft-2"></div>
+      <div class="tuft tuft-3"></div>
+      <div class="tuft tuft-4"></div>
+      <div class="tuft tuft-5"></div>
 
-        <!-- LinkedIn Link (Replace username with your actual LinkedIn profile handle if different) -->
-        <a href="https://linkedin.com/in/haachigit" target="_blank" rel="noopener noreferrer" class="link-btn" aria-label="LinkedIn Profile">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-          </svg>
-          <span>LinkedIn</span>
-        </a>
-      </div>
-    </section>
+      <div class="flower flower-yellow f1"><div class="flower-stem"></div></div>
+      <div class="flower flower-red f2"><div class="flower-stem"></div></div>
+      <div class="flower flower-yellow f3"><div class="flower-stem"></div></div>
+      <div class="flower flower-red f4"><div class="flower-stem"></div></div>
+    </div>
 
-    <footer>
-      <span>&copy; 2026 pn</span>
-      <span>Hosted with GitHub Pages</span>
-    </footer>
+    <div class="ground-foreground">
+      <div class="soil-layer"></div>
+    </div>
   </div>
+
+  <!-- Interactive Pixel Star Trail Script -->
+  <script>
+    (function() {
+      const canvas = document.getElementById('star-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const stars = [];
+      const STAR_COLORS = [
+        '#fff677', // Bright Lemon Yellow
+        '#ffe033', // Golden Amber
+        '#ffffff', // Starlight White
+        '#ffa726', // Warm Orange Spark
+        '#a7f3d0'  // Soft Fairy Mint
+      ];
+
+      class PixelStar {
+        constructor(x, y) {
+          this.x = Math.round(x);
+          this.y = Math.round(y);
+          this.size = Math.random() < 0.4 ? 4 : (Math.random() < 0.7 ? 6 : 8);
+          // Small random drift velocity
+          this.vx = (Math.random() - 0.5) * 1.5;
+          this.vy = (Math.random() - 0.5) * 1.5 - 0.5; // slight upward float
+          this.color = STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)];
+          this.alpha = 1.0;
+          this.decay = 0.02 + Math.random() * 0.025; // fade rate
+          this.twinkleState = Math.random() > 0.5 ? 1 : 0;
+        }
+
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          this.alpha -= this.decay;
+        }
+
+        draw(ctx) {
+          if (this.alpha <= 0) return;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, this.alpha);
+          ctx.fillStyle = this.color;
+
+          const cx = Math.round(this.x);
+          const cy = Math.round(this.y);
+          const s = this.size;
+
+          // Draw a crisp cross/star pixel shape
+          if (s >= 6) {
+            // Core
+            ctx.fillRect(cx - 1, cy - 1, 3, 3);
+            // 4 points
+            ctx.fillRect(cx - 3, cy, 7, 1);
+            ctx.fillRect(cx, cy - 3, 1, 7);
+          } else {
+            // Smaller 4px pixel twinkle
+            ctx.fillRect(cx, cy - 1, 1, 3);
+            ctx.fillRect(cx - 1, cy, 3, 1);
+          }
+
+          ctx.restore();
+        }
+      }
+
+      function spawnStars(x, y, count = 2) {
+        for (let i = 0; i < count; i++) {
+          const offsetX = (Math.random() - 0.5) * 10;
+          const offsetY = (Math.random() - 0.5) * 10;
+          stars.push(new PixelStar(x + offsetX, y + offsetY));
+        }
+      }
+
+      // Track distance to throttle particle generation for smooth trails
+      let lastX = null;
+      let lastY = null;
+
+      function handlePointer(x, y, count = 2) {
+        if (lastX === null) {
+          lastX = x;
+          lastY = y;
+          spawnStars(x, y, count);
+          return;
+        }
+
+        const dist = Math.hypot(x - lastX, y - lastY);
+        if (dist > 8) {
+          spawnStars(x, y, count);
+          lastX = x;
+          lastY = y;
+        }
+      }
+
+      // Desktop Mouse Move
+      window.addEventListener('mousemove', (e) => {
+        handlePointer(e.clientX, e.clientY, 2);
+      });
+
+      // Mobile Touch Move & Start
+      window.addEventListener('touchmove', (e) => {
+        for (let i = 0; i < e.touches.length; i++) {
+          const touch = e.touches[i];
+          handlePointer(touch.clientX, touch.clientY, 3);
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchstart', (e) => {
+        for (let i = 0; i < e.touches.length; i++) {
+          const touch = e.touches[i];
+          spawnStars(touch.clientX, touch.clientY, 5);
+        }
+      }, { passive: true });
+
+      // Animation Loop
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = stars.length - 1; i >= 0; i--) {
+          const star = stars[i];
+          star.update();
+          star.draw(ctx);
+
+          if (star.alpha <= 0) {
+            stars.splice(i, 1);
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    })();
+
+    // Farmer Character & Dialogue System
+    (function() {
+      const dialogueLines = [
+        "Hi there, welcome to my farm!",
+        "Make yourself at home.",
+        "Come back soon!"
+      ];
+
+      let currentLineIndex = 0;
+      let isTyping = false;
+      let typeTimer = null;
+
+      const farmerCharacter = document.getElementById('farmer-character');
+      const clickPrompt = document.getElementById('farmer-prompt');
+      const dialogueBox = document.getElementById('dialogue-box');
+      const dialogueText = document.getElementById('dialogue-text');
+      const dialogueArrow = document.getElementById('dialogue-arrow');
+
+      function typeWriter(text) {
+        isTyping = true;
+        dialogueArrow.style.display = 'none';
+        dialogueText.textContent = '';
+        let charIndex = 0;
+
+        if (typeTimer) clearInterval(typeTimer);
+
+        typeTimer = setInterval(() => {
+          dialogueText.textContent += text[charIndex];
+          charIndex++;
+          if (charIndex >= text.length) {
+            clearInterval(typeTimer);
+            typeTimer = null;
+            isTyping = false;
+            dialogueArrow.style.display = 'block';
+          }
+        }, 36);
+      }
+
+      function advanceDialogue() {
+        // If dialogue box is currently closed, open it and type the first line
+        if (dialogueBox.style.display === 'none' || dialogueBox.style.display === '') {
+          dialogueBox.style.display = 'block';
+          if (clickPrompt) clickPrompt.style.display = 'none';
+          currentLineIndex = 0;
+          typeWriter(dialogueLines[currentLineIndex]);
+          return;
+        }
+
+        // If currently typing, finish the current line immediately
+        if (isTyping) {
+          if (typeTimer) clearInterval(typeTimer);
+          typeTimer = null;
+          dialogueText.textContent = dialogueLines[currentLineIndex];
+          isTyping = false;
+          dialogueArrow.style.display = 'block';
+          return;
+        }
+
+        // Move to next line
+        currentLineIndex++;
+        if (currentLineIndex < dialogueLines.length) {
+          typeWriter(dialogueLines[currentLineIndex]);
+        } else {
+          // Reached end of 3 lines: close dialogue box and reset for next time
+          dialogueBox.style.display = 'none';
+          if (clickPrompt) clickPrompt.style.display = 'block';
+          currentLineIndex = 0;
+        }
+      }
+
+      farmerCharacter.addEventListener('click', (e) => {
+        e.stopPropagation();
+        advanceDialogue();
+      });
+
+      dialogueBox.addEventListener('click', (e) => {
+        e.stopPropagation();
+        advanceDialogue();
+      });
+    })();
+  </script>
 </body>
 </html>
